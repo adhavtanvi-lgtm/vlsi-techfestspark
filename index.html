@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Spark 25-26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Orbitron',sans-serif;
+  background:radial-gradient(circle at top,#061a2f,#02070e);
+  color:#e6f7ff;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    repeating-linear-gradient(transparent 0 28px,#00eaff10 29px),
+    radial-gradient(circle at center,#00eaff22,transparent 60%);
+  animation:move 20s linear infinite;
+  z-index:-1;
+}
+@keyframes move{
+  from{background-position:0 0}
+  to{background-position:0 1000px}
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+#loader h1{
+  font-size:3rem;
+  color:#00eaff;
+  animation:glitch 1.2s infinite;
+}
+@keyframes glitch{
+  0%{text-shadow:2px 0 cyan}
+  50%{text-shadow:-2px 0 cyan}
+  100%{text-shadow:2px 0 cyan}
+}
+
+/* NAV */
+nav{
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #00eaff55;
+}
+nav span{color:#00eaff;font-weight:600}
+
+/* HERO */
+.hero{
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hero h1{
+  font-size:4rem;
+  color:#00eaff;
+  text-shadow:0 0 20px #00eaff;
+}
+.hero p{opacity:.8;margin:10px 0 20px}
+
+/* EPIC COUNTDOWN */
+#countdown{
+  font-size:2rem;
+  padding:15px 30px;
+  border:2px solid #00eaff;
+  box-shadow:0 0 25px #00eaff;
+  border-radius:12px;
+}
+
+/* SECTIONS */
+section{padding:80px 8%}
+h2{
+  text-align:center;
+  color:#00eaff;
+  margin-bottom:40px;
+  font-size:2.2rem;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+/* EVENT CARDS */
+.card{
+  padding:30px;
+  border:1px solid #00eaff55;
+  background:rgba(0,234,255,.05);
+  cursor:pointer;
+  text-align:center;
+  transition:.35s;
+  box-shadow:0 0 0 transparent;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 30px #00eaff88;
+}
+
+/* PRIZE CARDS */
+.prize{
+  font-size:1.2rem;
+  background:linear-gradient(145deg,#00eaff22,#000);
+}
+
+/* MODAL */
+#modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+.modal-box{
+  background:#020b14;
+  border:2px solid #00eaff;
+  padding:30px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  animation:pop .3s ease;
+}
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.modal-box img{
+  width:200px;
+  margin:20px auto;
+}
+.modal-box button{
+  padding:10px 30px;
+  background:none;
+  border:1px solid #00eaff;
+  color:#00eaff;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  padding:25px;
+  text-align:center;
+  border-top:1px solid #00eaff44;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div id="loader"><h1>E-Spark 25-26</h1></div>
+
+<nav>
+  <span>VESA</span>
+  <span>E-Spark ’25-26</span>
+</nav>
+
+<div class="hero">
+  <h1>E-Spark ’25-26</h1>
+  <p>AI • Cyberpunk • Future Tech</p>
+  <div id="countdown"></div>
+</div>
+
+<section>
+<h2>⚡ Events</h2>
+<div class="grid">
+  <div class="card" onclick="openEvent('Squid Game')">Squid Game</div>
+  <div class="card" onclick="openEvent('Debate')">Debate</div>
+  <div class="card" onclick="openEvent('Prompt')">Prompt</div>
+  <div class="card" onclick="openEvent('Chaos Relay')">Chaos Relay</div>
+  <div class="card" onclick="openEvent('Mind Puzzle')">Mind Puzzle</div>
+  <div class="card" onclick="openEvent('Treasure Hunt')">Treasure Hunt</div>
+  <div class="card" onclick="openEvent('BGMI')">BGMI</div>
+  <div class="card" onclick="openEvent('Match Challenge')">Match Challenge</div>
+  <div class="card" onclick="openEvent('E-Poster')">E-Poster</div>
+</div>
+</section>
+
+<section>
+<h2>🏆 Prizes & Perks</h2>
+<div class="grid">
+  <div class="card prize">💰 Cash Rewards</div>
+  <div class="card prize">📜 Certificates</div>
+  <div class="card prize">🚀 Skill Boost</div>
+  <div class="card prize">🌐 Recognition</div>
+</div>
+</section>
+
+<section>
+<h2>📞 Contact</h2>
+<div class="grid">
+  <div class="card">📍 DVVP College of Engineering</div>
+  <div class="card">📞 +91 XXXXXXXXXX</div>
+  <div class="card">📧 espark@dvvpcoe.edu.in</div>
+</div>
+</section>
+
+<footer>© E-Spark ’25-26 • VESA Committee</footer>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <h3 id="eventTitle"></h3>
+    <p id="eventTag"></p>
+    <img id="qrImg">
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+window.onload=()=>document.getElementById("loader").style.display="none";
+
+/* COUNTDOWN */
+const target=new Date("March 4, 2026 09:00:00").getTime();
+setInterval(()=>{
+  const d=target-Date.now();
+  if(d<=0){countdown.innerText="🚀 LIVE";return;}
+  countdown.innerText=
+  Math.floor(d/86400000)+"d "+
+  Math.floor(d%86400000/3600000)+"h "+
+  Math.floor(d%3600000/60000)+"m "+
+  Math.floor(d%60000/1000)+"s";
+},1000);
+
+/* EVENT DATA */
+const events={
+  "Squid Game":["Survival Challenge","qr/squid.png"],
+  "Debate":["Battle of Minds","qr/debate.png"],
+  "Prompt":["AI Creativity","qr/prompt.png"],
+  "Chaos Relay":["Team Power","qr/chaos.png"],
+  "Mind Puzzle":["Decode Logic","qr/puzzle.png"],
+  "Treasure Hunt":["Find the Future","qr/treasure.png"],
+  "BGMI":["Last Squad","qr/bgmi.png"],
+  "Match Challenge":["Speed Test","qr/match.png"],
+  "E-Poster":["Design the Future","qr/poster.png"]
+};
+
+function openEvent(name){
+  eventTitle.innerText=name;
+  eventTag.innerText=events[name][0];
+  qrImg.src=events[name][1];
+  modal.style.display="flex";
+}
+function closeModal(){modal.style.display="none";}
+modal.onclick=e=>{if(e.target.id==="modal")closeModal();}
+</script>
+
+</body>
+</html>
